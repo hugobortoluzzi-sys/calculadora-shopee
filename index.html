@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Calculadora Shopee CNPJ 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:sans-serif;background:#f0f2f5;padding:16px}
+.header{background:#ee4d2d;border-radius:16px;padding:20px;text-align:center;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.header h1{font-size:1.4rem;color:#fff;font-weight:700}
+.header p{font-size:.8rem;color:rgba(255,255,255,.85);margin-top:4px}
+.card{background:#fff;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.card h2{font-size:.9rem;color:#888;text-transform:uppercase;margin-bottom:14px;font-weight:600}
+.field{margin-bottom:14px}
+label{display:block;font-size:.82rem;color:#555;margin-bottom:5px;font-weight:500}
+input[type=number]{width:100%;padding:12px 14px;border:1.5px solid #e0e0e0;border-radius:10px;font-size:1rem;color:#333;background:#fafafa}
+input[type=number]:focus{outline:none;border-color:#ee4d2d;background:#fff}
+.pi{position:relative}
+.pi span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#888;font-size:.9rem;pointer-events:none}
+.pi input{padding-left:30px}
+.tg{display:flex;gap:8px;flex-wrap:wrap}
+.tg button{flex:1;min-width:100px;padding:10px;border:1.5px solid #e0e0e0;border-radius:10px;background:#fafafa;font-size:.83rem;cursor:pointer;color:#555;font-weight:500;transition:all .2s}
+.tg button.ativo{background:#ee4d2d;border-color:#d04227;color:#fff;font-weight:700}
+.btn{width:100%;padding:16px;background:#ee4d2d;color:#fff;border:none;border-radius:12px;font-size:1.05rem;font-weight:700;cursor:pointer;margin-bottom:20px}
+.btn:active{opacity:.85}
+.info-box{background:#fff3f0;border-left:4px solid #ee4d2d;border-radius:8px;padding:10px 12px;font-size:.8rem;color:#555;margin-top:8px;line-height:1.6}
+.info-box strong{color:#ee4d2d}
+.info-box-ads{background:#fff8e1;border-left:4px solid #ffa000;border-radius:8px;padding:10px 12px;font-size:.8rem;color:#555;margin-top:8px;line-height:1.6}
+.info-box-ads strong{color:#e65100}
+.info-box-ok{background:#e8f5e9;border-left:4px solid #4caf50;border-radius:8px;padding:10px 12px;font-size:.8rem;color:#2e7d32;margin-top:8px;line-height:1.6}
+.tag{display:inline-block;font-size:.7rem;padding:2px 8px;border-radius:10px;background:#ffe9e3;color:#d04227;margin-left:6px;vertical-align:middle}
+.tag-ads{display:inline-block;font-size:.7rem;padding:2px 8px;border-radius:10px;background:#fff8e1;color:#e65100;margin-left:6px;vertical-align:middle}
+.tag-info{display:inline-block;font-size:.7rem;padding:2px 8px;border-radius:10px;background:#e3f2fd;color:#1565c0;margin-left:6px;vertical-align:middle}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.ri{background:#f8f8f8;border-radius:12px;padding:14px;text-align:center}
+.ri.hl{background:linear-gradient(135deg,#ee4d2d,#ff7a45);grid-column:1/-1}
+.ri.hl .val,.ri.hl .lbl{color:#fff}
+.ri .val{font-size:1.25rem;font-weight:700;color:#333}
+.ri.hl .val{font-size:1.6rem}
+.ri .lbl{font-size:.7rem;color:#888;margin-top:4px;text-transform:uppercase}
+.ri.verde .val{color:#2e7d32}
+.ri.vermelho .val{color:#c62828}
+.ri.azul .val{color:#1565c0}
+.ri.laranja .val{color:#e65100}
+.bk{background:#f8f8f8;border-radius:12px;padding:14px;margin-top:8px}
+.bk h3{font-size:.78rem;color:#aaa;text-transform:uppercase;margin-bottom:10px;font-weight:600}
+.br{display:flex;justify-content:space-between;align-items:center;font-size:.86rem;padding:6px 0;border-bottom:1px solid #efefef;color:#444}
+.br:last-child{border-bottom:none}
+.br.sub{padding-left:14px;font-size:.8rem;color:#888;font-style:italic}
+.neg{color:#c62828;font-weight:500}
+.pos{color:#2e7d32;font-weight:500}
+.azul-txt{color:#1565c0;font-weight:500}
+.laranja-txt{color:#e65100;font-weight:500}
+.cinza-txt{color:#999;font-weight:400;font-style:italic}
+.alerta{border-radius:8px;padding:12px;font-size:.82rem;margin-top:12px}
+.alerta-warn{background:#fff3e0;border-left:4px solid #ff9800;color:#e65100}
+.alerta-err{background:#ffebee;border-left:4px solid #f44336;color:#b71c1c}
+.sep{border:none;border-top:1px solid #f0f0f0;margin:8px 0}
+.faixa-badge{display:inline-block;background:#ee4d2d;color:#fff;border-radius:20px;padding:3px 12px;font-size:.72rem;font-weight:700;margin-left:6px;vertical-align:middle}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🛍️ Calculadora Shopee CNPJ 2026</h1>
+  <p>Comissão automática · Pix · Ads Fácil · Frete Grátis</p>
+</div>
+
+<!-- MODO DE CALCULO -->
+<div class="card">
+  <h2>Modo de Cálculo</h2>
+  <div class="field">
+    <div class="tg">
+      <button id="btn-margem" class="ativo" onclick="spSetModo('margem')">Por Margem</button>
+      <button id="btn-pv" onclick="spSetModo('pv')">Por Preço de Venda</button>
+    </div>
+  </div>
+  <div id="campo-margem" class="field">
+    <label>Margem desejada (%)</label>
+    <div class="pi"><span>%</span><input id="sp-margem" type="number" step="0.1" min="0" value="20"/></div>
+  </div>
+  <div id="campo-pv" class="field" style="display:none">
+    <label>Preço de venda (R$)</label>
+    <div class="pi"><span>R$</span><input id="sp-pv" type="number" step="0.01" min="0"/></div>
+  </div>
+</div>
+
+<!-- DADOS DO PRODUTO -->
+<div class="card">
+  <h2>Dados do Produto</h2>
+  <div class="field">
+    <label>Custo do produto (R$)</label>
+    <div class="pi"><span>R$</span><input id="sp-custo" type="number" step="0.01" min="0"/></div>
+  </div>
+  <div class="field">
+    <label>Embalagem (R$)</label>
+    <div class="pi"><span>R$</span><input id="sp-embalagem" type="number" step="0.01" min="0" value="2"/></div>
+  </div>
+  <div class="field">
+    <label>Imposto (%)</label>
+    <div class="pi"><span>%</span><input id="sp-imposto" type="number" step="0.1" min="0" value="5"/></div>
+  </div>
+</div>
+
+<!-- COMISSAO -->
+<div class="card">
+  <h2>Comissão Shopee CNPJ</h2>
+  <div class="field">
+    <div class="tg">
+      <button id="btn-com-auto" class="ativo" onclick="spSetComissao('auto')">Automática por faixa</button>
+      <button id="btn-com-manual" onclick="spSetComissao('manual')">Sobrescrever</button>
+    </div>
+  </div>
+  <div id="bloco-com-auto">
+    <div class="info-box">
+      <strong>Tabela oficial CNPJ 2026 — automática:</strong><br/><br/>
+      Até R$ 79,99 → 20% + R$ 4 | Sem Pix<br/>
+      R$ 80–99,99 → 14% + R$ 16 | Pix 5%<br/>
+      R$ 100–199,99 → 14% + R$ 20 | Pix 5%<br/>
+      R$ 200–499,99 → 14% + R$ 26 | Pix 5%<br/>
+      Acima de R$ 500 → 14% + R$ 26 | Pix 8%<br/><br/>
+      <em>A comissão já inclui a taxa de transação do vendedor.</em>
+    </div>
+  </div>
+  <div id="bloco-com-manual" style="display:none">
+    <div class="field" style="margin-top:10px">
+      <label>Comissão percentual (%)</label>
+      <div class="pi"><span>%</span><input id="sp-com-pct" type="number" step="0.1" min="0" value="14"/></div>
+    </div>
+    <div class="field">
+      <label>Taxa fixa por item (R$)</label>
+      <div class="pi"><span>R$</span><input id="sp-com-fixo" type="number" step="0.01" min="0" value="20"/></div>
+    </div>
+    <div class="field">
+      <label>Subsídio Pix manual (%)</label>
+      <div class="pi"><span>%</span><input id="sp-pix-manual" type="number" step="0.1" min="0" value="5"/></div>
+    </div>
+  </div>
+</div>
+
+<!-- PIX -->
+<div class="card">
+  <h2>Pagamento via Pix</h2>
+  <div class="field">
+    <div class="tg">
+      <button id="btn-pix-sim" class="ativo" onclick="spSetPix(true)">Pagou com Pix</button>
+      <button id="btn-pix-nao" onclick="spSetPix(false)">Outro meio</button>
+    </div>
+  </div>
+  <div class="info-box">
+    O subsídio Pix é aplicado automaticamente pela faixa.<br/>
+    A comissão incide sobre a <strong>base após desconto Pix</strong>.<br/><br/>
+    <strong>Buyer Transaction Fee</strong> <span class="tag-info">informativo</span><br/>
+    É o juro de parcelamento no cartão pago pelo <em>comprador</em>. Não é cobrado do vendedor e não afeta sua margem.
+  </div>
+</div>
+
+<!-- ADS FACIL -->
+<div class="card">
+  <h2>Programa Ads Fácil <span class="tag-ads">opcional</span></h2>
+  <div class="field">
+    <div class="tg">
+      <button id="btn-ads-nao" class="ativo" onclick="spSetAds(false)">Não participo</button>
+      <button id="btn-ads-sim" onclick="spSetAds(true)">Participo</button>
+    </div>
+  </div>
+  <div id="bloco-ads" style="display:none">
+    <div class="field" style="margin-top:10px">
+      <label>Percentual Ads Fácil (%) <span class="tag-ads">até 5%</span></label>
+      <div class="pi"><span>%</span><input id="sp-ads-pct" type="number" step="0.1" min="0" max="5" value="2"/></div>
+    </div>
+    <div class="info-box-ads">
+      Cobrado sobre a <strong>base de produtos</strong> em cada venda concluída.<br/>
+      Esse valor é <strong>devolvido como crédito de anúncios</strong> em até 7 dias.<br/>
+      Para efeito de margem, <strong>entra como custo</strong> (sai do caixa na venda).
+    </div>
+  </div>
+</div>
+
+<!-- FRETE -->
+<div class="card">
+  <h2>Frete — Logística Shopee</h2>
+  <div class="info-box">
+    Subsídio Shopee automático pelo preço do produto:<br/>
+    <strong>Até R$ 79,99</strong> → até R$ 20 &nbsp;|&nbsp;
+    <strong>R$ 80–199,99</strong> → até R$ 30 &nbsp;|&nbsp;
+    <strong>Acima de R$ 200</strong> → até R$ 40<br/><br/>
+    Informe o frete real se quiser calcular o que sobra do seu bolso. Deixe 0 se não quiser simular.
+  </div>
+  <div class="field" style="margin-top:10px">
+    <label>Frete real estimado (R$) <span class="tag">opcional</span></label>
+    <div class="pi"><span>R$</span><input id="sp-frete" type="number" step="0.01" min="0" value="0"/></div>
+  </div>
+</div>
+
+<button class="btn" onclick="spCalcular()">Calcular</button>
+
+<!-- RESULTADO -->
+<div id="sp-resultado" style="display:none">
+  <div class="card">
+    <h2>Resultado <span class="faixa-badge" id="sp-badge-faixa">—</span></h2>
+
+    <div class="rg">
+      <div class="ri hl">
+        <div class="val" id="sp-r-pv">R$ 0,00</div>
+        <div class="lbl">Preço de Venda (anúncio)</div>
+      </div>
+      <div class="ri verde">
+        <div class="val" id="sp-r-mc-pct">0,00%</div>
+        <div class="lbl">Margem</div>
+      </div>
+      <div class="ri verde">
+        <div class="val" id="sp-r-mc-rs">R$ 0,00</div>
+        <div class="lbl">Lucro (R$)</div>
+      </div>
+      <div class="ri azul">
+        <div class="val" id="sp-r-renda">R$ 0,00</div>
+        <div class="lbl">Renda Shopee</div>
+      </div>
+    </div>
+
+    <!-- PIX -->
+    <div class="bk" id="bloco-res-pix" style="display:none">
+      <h3>Ajuste Pix</h3>
+      <div class="br">
+        <span>Preço do produto (anúncio)</span>
+        <span class="azul-txt" id="sp-bd-pv-cheio">R$ 0,00</span>
+      </div>
+      <div class="br">
+        <span>Desconto Pix (para o comprador)</span>
+        <span class="neg" id="sp-bd-desc-pix">- R$ 0,00</span>
+      </div>
+      <div class="br">
+        <span><strong>Base de produtos (após Pix)</strong></span>
+        <span class="azul-txt" id="sp-bd-base"><strong>R$ 0,00</strong></span>
+      </div>
+    </div>
+
+    <hr class="sep"/>
+
+    <!-- COMPOSICAO RENDA SHOPEE -->
+    <div class="bk">
+      <h3>Como a Shopee calcula sua renda</h3>
+      <div class="br">
+        <span>Base de produtos</span>
+        <span class="pos" id="sp-bd-base2">R$ 0,00</span>
+      </div>
+      <div class="br">
+        <span>Comissão % sobre base</span>
+        <span class="neg" id="sp-bd-com-pct">- R$ 0,00</span>
+      </div>
+      <div class="br">
+        <span>Taxa fixa por item</span>
+        <span class="neg" id="sp-bd-com-fixo">- R$ 0,00</span>
+      </div>
+      <div class="br" id="linha-ads" style="display:none">
+        <span>Ads Fácil</span>
+        <span class="laranja-txt" id="sp-bd-ads">- R$ 0,00</span>
+      </div>
+      <div class="br sub" id="linha-ads-nota" style="display:none">
+        <span>* revertido como crédito de anúncios em até 7 dias</span>
+        <span></span>
+      </div>
+      <div class="br" id="linha-frete-bolso" style="display:none">
+        <span>Frete que sai do seu bolso</span>
+        <span class="neg" id="sp-bd-frete-bolso">- R$ 0,00</span>
+      </div>
+      <div class="br">
+        <span><strong>= Renda estimada Shopee</strong></span>
+        <span class="azul-txt" id="sp-bd-renda"><strong>R$ 0,00</strong></span>
+      </div>
+    </div>
+
+    <!-- BUYER TRANSACTION FEE - INFORMATIVO -->
+    <div class="bk" style="margin-top:8px">
+      <h3>Buyer Transaction Fee <span class="tag-info">não afeta sua margem</span></h3>
+      <div class="br">
+        <span class="cinza-txt">Juro de parcelamento pago pelo comprador. Aparece no detalhe do pedido apenas para transparência. Não é descontado do vendedor.</span>
+      </div>
+    </div>
+
+    <hr class="sep"/>
+
+    <!-- MARGEM REAL -->
+    <div class="bk">
+      <h3>Sua Margem Real</h3>
+      <div class="br">
+        <span>Renda Shopee</span>
+        <span class="pos" id="sp-bd-renda2">R$ 0,00</span>
+      </div>
+      <div class="br">
+        <span>Custo do produto</span>
+        <span class="neg" id="sp-bd-custo">- R$ 0,00</span>
+      </div>
+      <div class="br">
+        <span>Embalagem</span>
+        <span class="neg" id="sp-bd-emb">- R$ 0,00</span>
+      </div>
+      <div class="br">
+        <span>Imposto</span>
+        <span class="neg" id="sp-bd-imposto">- R$ 0,00</span>
+      </div>
+      <div class="br" style="font-weight:700">
+        <span>= Lucro líquido</span>
+        <span class="pos" id="sp-bd-lucro">R$ 0,00</span>
+      </div>
+      <div class="br" style="font-weight:700">
+        <span>= Margem (%)</span>
+        <span class="pos" id="sp-bd-margem-pct">0,00%</span>
+      </div>
+    </div>
+
+    <!-- INFO FRETE -->
+    <div class="info-box-ok" id="sp-info-frete" style="margin-top:12px"></div>
+
+    <!-- ALERTA -->
+    <div id="sp-alerta" class="alerta" style="display:none"></div>
+  </div>
+</div>
+
+<script>
+var spModo         = 'margem';
+var spUsaPix       = true;
+var spModoComissao = 'auto';
+var spUsaAds       = false;
+
+var FAIXAS = [
+  {max:80,       pct:0.20, fixo:4,  pix:0.00, label:'Ate R$ 79,99'},
+  {max:100,      pct:0.14, fixo:16, pix:0.05, label:'R$ 80 a R$ 99,99'},
+  {max:200,      pct:0.14, fixo:20, pix:0.05, label:'R$ 100 a R$ 199,99'},
+  {max:500,      pct:0.14, fixo:26, pix:0.05, label:'R$ 200 a R$ 499,99'},
+  {max:Infinity, pct:0.14, fixo:26, pix:0.08, label:'Acima de R$ 500'}
+];
+
+function getFaixa(pv){
+  for(var i=0;i<FAIXAS.length;i++){
+    if(pv < FAIXAS[i].max) return FAIXAS[i];
+  }
+  return FAIXAS[FAIXAS.length-1];
+}
+
+function getTetoFrete(pv){
+  if(pv<=79.99)  return 20;
+  if(pv<=199.99) return 30;
+  return 40;
+}
+
+function brl(v){
+  return 'R$ ' + Math.abs(v).toFixed(2).replace('.',',');
+}
+function pctStr(v){
+  return (v*100).toFixed(2).replace('.',',') + '%';
+}
+
+function spSetModo(m){
+  spModo = m;
+  document.getElementById('btn-margem').classList.toggle('ativo', m==='margem');
+  document.getElementById('btn-pv').classList.toggle('ativo',     m==='pv');
+  document.getElementById('campo-margem').style.display = m==='margem' ? 'block' : 'none';
+  document.getElementById('campo-pv').style.display     = m==='pv'     ? 'block' : 'none';
+}
+
+function spSetPix(v){
+  spUsaPix = v;
+  document.getElementById('btn-pix-sim').classList.toggle('ativo', v);
+  document.getElementById('btn-pix-nao').classList.toggle('ativo',!v);
+}
+
+function spSetComissao(m){
+  spModoComissao = m;
+  document.getElementById('btn-com-auto').classList.toggle('ativo',   m==='auto');
+  document.getElementById('btn-com-manual').classList.toggle('ativo', m==='manual');
+  document.getElementById('bloco-com-auto').style.display   = m==='auto'   ? 'block' : 'none';
+  document.getElementById('bloco-com-manual').style.display = m==='manual' ? 'block' : 'none';
+}
+
+function spSetAds(v){
+  spUsaAds = v;
+  document.getElementById('btn-ads-sim').classList.toggle('ativo', v);
+  document.getElementById('btn-ads-nao').classList.toggle('ativo',!v);
+  document.getElementById('bloco-ads').style.display = v ? 'block' : 'none';
+}
+
+function spCalcular(){
+  var custo     = parseFloat(document.getElementById('sp-custo').value)     || 0;
+  var emb       = parseFloat(document.getElementById('sp-embalagem').value) || 0;
+  var impPct    = (parseFloat(document.getElementById('sp-imposto').value)  || 0) / 100;
+  var freteReal = parseFloat(document.getElementById('sp-frete').value)     || 0;
+  var adsPct    = spUsaAds ? (parseFloat(document.getElementById('sp-ads-pct').value) || 0) / 100 : 0;
+
+  var pv;
+
+  if(spModo === 'pv'){
+    pv = parseFloat(document.getElementById('sp-pv').value) || 0;
+    if(pv <= 0){ alert('Informe o preco de venda.'); return; }
+
+  } else {
+    var margemAlvo = (parseFloat(document.getElementById('sp-margem').value) || 0) / 100;
+
+    if(spModoComissao === 'manual'){
+      var comPctM  = (parseFloat(document.getElementById('sp-com-pct').value)  || 0) / 100;
+      var comFixoM = parseFloat(document.getElementById('sp-com-fixo').value)  || 0;
+      var pixPctM  = spUsaPix ? (parseFloat(document.getElementById('sp-pix-manual').value) || 0) / 100 : 0;
+      // Formula analitica com iteracao para freteBolso
+      pv = (custo + emb + comFixoM) / (1 - margemAlvo - comPctM - impPct);
+      for(var i=0;i<25;i++){
+        var teto0  = getTetoFrete(pv);
+        var fb0    = Math.max(freteReal - teto0, 0);
+        var denom0 = (1 - pixPctM) * (1 - comPctM - adsPct - impPct) - margemAlvo;
+        if(denom0 <= 0){ alert('Margem inviavel. Revise os percentuais.'); return; }
+        pv = (custo + emb + comFixoM + fb0) / denom0;
+      }
+
+    } else {
+      // Auto: iteracao ate convergir
+      pv = (custo + emb + 20) / (1 - margemAlvo - 0.14 - impPct);
+      for(var j=0;j<30;j++){
+        var fj     = getFaixa(pv);
+        var pp2    = spUsaPix ? fj.pix : 0;
+        var teto2  = getTetoFrete(pv);
+        var fb2    = Math.max(freteReal - teto2, 0);
+        // PV*margemAlvo = PV*(1-pp2)*(1-pct-ads-imp) - fixo - fb - custo - emb
+        // PV*[margemAlvo - (1-pp2)*(1-pct-ads-imp)] = -fixo - fb - custo - emb
+        var denom2 = (1 - pp2) * (1 - fj.pct - adsPct - impPct) - margemAlvo;
+        if(denom2 <= 0){ alert('Margem inviavel para essa faixa. Reduza a margem ou os custos.'); return; }
+        pv = (fj.fixo + fb2 + custo + emb) / denom2;
+      }
+    }
+  }
+
+  // Com PV definido, calcula tudo
+  var faixa    = getFaixa(pv);
+  var pixPctFin, comPctFin, comFixoFin;
+
+  if(spModoComissao === 'manual'){
+    comPctFin  = (parseFloat(document.getElementById('sp-com-pct').value)  || 0) / 100;
+    comFixoFin = parseFloat(document.getElementById('sp-com-fixo').value)  || 0;
+    pixPctFin  = spUsaPix ? (parseFloat(document.getElementById('sp-pix-manual').value) || 0) / 100 : 0;
+  } else {
+    comPctFin  = faixa.pct;
+    comFixoFin = faixa.fixo;
+    pixPctFin  = spUsaPix ? faixa.pix : 0;
+  }
+
+  var descPix    = pv * pixPctFin;
+  var base       = pv - descPix;
+  var comPctRS   = base * comPctFin;
+  var comFixoRS  = comFixoFin;
+  var adsRS      = base * adsPct;
+  var impRS      = base * impPct;
+  var teto       = getTetoFrete(pv);
+  var subsidio   = Math.min(freteReal, teto);
+  var freteBolso = Math.max(freteReal - teto, 0);
+
+  var renda  = base - comPctRS - comFixoRS - adsRS - freteBolso;
+  var lucro  = renda - custo - emb - impRS;
+  var margem = pv > 0 ? lucro / pv : 0;
+
+  // Atualiza UI
+  document.getElementById('sp-r-pv').textContent      = brl(pv);
+  document.getElementById('sp-r-mc-pct').textContent  = pctStr(margem);
+  document.getElementById('sp-r-mc-rs').textContent   = brl(lucro);
+  document.getElementById('sp-r-renda').textContent   = brl(renda);
+  document.getElementById('sp-badge-faixa').textContent = faixa.label;
+
+  // Pix
+  var blocoResPix = document.getElementById('bloco-res-pix');
+  if(spUsaPix && pixPctFin > 0){
+    blocoResPix.style.display = 'block';
+    document.getElementById('sp-bd-pv-cheio').textContent = brl(pv);
+    document.getElementById('sp-bd-desc-pix').textContent = '- ' + brl(descPix) + ' (' + (pixPctFin*100).toFixed(0) + '%)';
+    document.getElementById('sp-bd-base').innerHTML       = '<strong>' + brl(base) + '</strong>';
+  } else {
+    blocoResPix.style.display = 'none';
+  }
+
+  // Composicao renda
+  document.getElementById('sp-bd-base2').textContent    = brl(base);
+  document.getElementById('sp-bd-com-pct').textContent  = '- ' + brl(comPctRS) + ' (' + (comPctFin*100).toFixed(0) + '%)';
+  document.getElementById('sp-bd-com-fixo').textContent = '- ' + brl(comFixoRS);
+
+  if(spUsaAds && adsRS > 0){
+    document.getElementById('linha-ads').style.display      = 'flex';
+    document.getElementById('linha-ads-nota').style.display = 'flex';
+    document.getElementById('sp-bd-ads').textContent        = '- ' + brl(adsRS) + ' (' + (adsPct*100).toFixed(1) + '%)';
+  } else {
+    document.getElementById('linha-ads').style.display      = 'none';
+    document.getElementById('linha-ads-nota').style.display = 'none';
+  }
+
+  if(freteBolso > 0){
+    document.getElementById('linha-frete-bolso').style.display = 'flex';
+    document.getElementById('sp-bd-frete-bolso').textContent   = '- ' + brl(freteBolso);
+  } else {
+    document.getElementById('linha-frete-bolso').style.display = 'none';
+  }
+
+  document.getElementById('sp-bd-renda').innerHTML = '<strong>' + brl(renda) + '</strong>';
+
+  // Margem real
+  document.getElementById('sp-bd-renda2').textContent     = brl(renda);
+  document.getElementById('sp-bd-custo').textContent      = '- ' + brl(custo);
+  document.getElementById('sp-bd-emb').textContent        = '- ' + brl(emb);
+  document.getElementById('sp-bd-imposto').textContent    = '- ' + brl(impRS);
+  document.getElementById('sp-bd-lucro').textContent      = brl(lucro);
+  document.getElementById('sp-bd-margem-pct').textContent = pctStr(margem);
+
+  // Info frete
+  var txtFrete = 'Subsidio Shopee ate ' + brl(teto) + ' para essa faixa.';
+  if(freteReal > 0){
+    txtFrete += ' Frete real: ' + brl(freteReal) + '.';
+    txtFrete += ' Shopee cobre: ' + brl(subsidio) + '.';
+    txtFrete += freteBolso > 0
+      ? ' Voce paga a diferenca: ' + brl(freteBolso) + '.'
+      : ' Voce nao paga frete nesse pedido.';
+  } else {
+    txtFrete += ' Sem frete real informado. Logistica Shopee cobre tudo dentro do teto.';
+  }
+  document.getElementById('sp-info-frete').textContent = txtFrete;
+
+  // Cores
+  var riMargem = document.querySelectorAll('#sp-resultado .ri')[1];
+  var riLucro  = document.querySelectorAll('#sp-resultado .ri')[2];
+  var al = document.getElementById('sp-alerta');
+
+  if(margem < 0){
+    riMargem.className = 'ri vermelho';
+    riLucro.className  = 'ri vermelho';
+    al.style.display   = 'block';
+    al.className       = 'alerta alerta-err';
+    al.textContent     = 'Margem negativa! Revise o custo ou aumente o preco de venda.';
+  } else if(margem < 0.1){
+    riMargem.className = 'ri verde';
+    riLucro.className  = 'ri verde';
+    al.style.display   = 'block';
+    al.className       = 'alerta alerta-warn';
+    al.textContent     = 'Atencao: margem abaixo de 10%.';
+  } else {
+    riMargem.className = 'ri verde';
+    riLucro.className  = 'ri verde';
+    al.style.display   = 'none';
+  }
+
+  document.getElementById('sp-resultado').style.display = 'block';
+  document.getElementById('sp-resultado').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
